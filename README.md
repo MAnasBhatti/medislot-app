@@ -8,7 +8,7 @@ Patients book time slots, doctors manage their schedules, and the admin sees eve
 
 ## Demo video
 
-
+https://github.com/user-attachments/assets/7d4456fa-4af4-4ee5-8aa3-51d9c3160ded
 
 > A 1.5-minute walkthrough: landing page, live slot booking, patient dashboard, doctor portal, admin console and mobile view.
 
