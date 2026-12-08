@@ -4,6 +4,14 @@ Patients book time slots, doctors manage their schedules, and the admin sees eve
 
 **Stack:** React 18 + Vite + Tailwind (frontend, Vercel) · Node.js + Express (API, Render) · PostgreSQL (Render)
 
+**Live site:** https://medislot-delta.vercel.app · **API:** https://medislot-api-qg0i.onrender.com/api/health
+
+## Demo video
+
+
+
+> A 1.5-minute walkthrough: landing page, live slot booking, patient dashboard, doctor portal, admin console and mobile view.
+
 ## Features
 
 - **Role-based login** for patients, doctors and admins. JWT auth, bcrypt passwords, and every rule enforced on the server.
