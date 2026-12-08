@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+  body { @apply bg-canvas text-ink font-sans; }
+  ::selection { @apply bg-accent-soft text-ink; }
+  h1, h2, h3, .font-display { font-optical-sizing: auto; }
+  :focus-visible { @apply outline-none ring-2 ring-accent/60 ring-offset-2 ring-offset-canvas; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-0; }
+  .eyebrow { @apply text-[11.5px] font-bold uppercase tracking-eyebrow; }
+  .display-xl { @apply font-display font-normal tracking-[-0.03em] leading-[1.02]; }
+  .display-l { @apply font-display font-normal tracking-[-0.02em] leading-[1.08]; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 active:scale-[.98]; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-accent-hover hover:shadow-soft; }
+  .btn-dark { @apply btn bg-pine text-canvas hover:bg-pine-700; }
+  .btn-secondary { @apply btn border border-line bg-surface text-ink hover:border-ink/30; }
+  .btn-ghost { @apply btn px-4 text-ink hover:bg-ink/5; }
+  .btn-sm { @apply px-4 py-2 text-[13px]; }
+
+  .card { @apply rounded-[28px] border border-line bg-surface; }
+  .input { @apply w-full rounded-2xl border border-line bg-surface px-4 py-3.5 text-[15px] text-ink placeholder:text-muted/70 transition focus:border-pine focus:outline-none focus:ring-4 focus:ring-pine/10; }
+  .label { @apply mb-2 block text-[13px] font-semibold text-ink; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold; }
+}
+
+.grain::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
