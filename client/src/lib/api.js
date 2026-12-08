@@ -1,7 +1,13 @@
 export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/$/, '');
 export const CLINIC_TZ = 'Asia/Karachi';
 
-export const media = (name) => (name ? (name.startsWith('http') ? name : `${API_URL}/api/media/${name}`) : null);
+// Bundled photos ship from /img (CDN-cached on Vercel); anything else is served by the API's media table.
+const BUNDLED = new Set(['hero.webp', 'clinic.webp', 'dr-cardio.webp', 'dr-derma.webp', 'dr-pedia.webp', 'dr-neuro.webp']);
+export const media = (name) => {
+  if (!name) return null;
+  if (name.startsWith('http') || name.startsWith('/')) return name;
+  return BUNDLED.has(name) ? `/img/${name}` : `${API_URL}/api/media/${name}`;
+};
 
 export const getToken = () => localStorage.getItem('medislot_token');
 export const setToken = (t) => (t ? localStorage.setItem('medislot_token', t) : localStorage.removeItem('medislot_token'));
